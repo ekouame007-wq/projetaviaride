@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Passer commande — AvivaRide</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="assets/css/styles.css" rel="stylesheet">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark avr-navbar sticky-top">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+        <i class="bi bi-egg-fried text-warning"></i><span>AvivaRide</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Accueil</a></li>
+          <li class="nav-item"><a class="nav-link" href="catalogue.html">Catalogue</a></li>
+          <li class="nav-item"><a class="nav-link active" href="commande.html">Commander</a></li>
+          <li class="nav-item"><a class="nav-link" href="apropos.html">À propos</a></li>
+          <li class="nav-item d-none" id="navSuiviLink"><a class="nav-link" href="suivi.html">Suivi commandes</a></li>
+          <li class="nav-item d-none" id="navAdminLink"><a class="nav-link" href="admin.html">Espace Éleveur</a></li>
+          <li class="nav-item d-none" id="navLivreurLink"><a class="nav-link" href="livreur.html">Espace Livreur</a></li>
+        </ul>
+        <div id="navAuthArea"></div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container my-4">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+      <h2 class="fw-bold mb-0"><i class="bi bi-bag-check text-success me-2"></i>Finaliser ma commande</h2>
+      <a href="catalogue.html" class="btn btn-outline-secondary btn-sm"><i class="bi bi-arrow-left me-1"></i>Retour au catalogue</a>
+    </div>
+
+    <div class="avr-stepper mb-4">
+      <div class="avr-step-pill active" id="stepPill1">1. Panier & Préparation</div>
+      <div class="avr-step-pill" id="stepPill2">2. Livraison & Créneau</div>
+      <div class="avr-step-pill" id="stepPill3">3. Paiement & Confirmation</div>
+    </div>
+
+    <div id="checkoutAuthAlert" class="alert alert-warning d-none">
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+        <span><i class="bi bi-person-lock me-1"></i> Connectez-vous avec un compte <strong>CLIENT</strong> pour valider votre commande.</span>
+        <button class="btn btn-sm btn-avr" data-bs-toggle="modal" data-bs-target="#authModal">Connexion / Inscription</button>
+      </div>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-lg-8">
+        <!-- Étape 1 -->
+        <section id="step1Pane" class="avr-card p-4">
+          <h4 class="fw-bold mb-3">Étape 1 — Vérification du panier</h4>
+          <div id="checkoutCartList"></div>
+          <div class="d-flex justify-content-end mt-3">
+            <button type="button" id="btnToStep2" class="btn btn-avr px-4">
+              Continuer vers la livraison <i class="bi bi-arrow-right ms-1"></i>
+            </button>
+          </div>
+        </section>
+
+        <!-- Étape 2 -->
+        <section id="step2Pane" class="avr-card p-4 d-none">
+          <h4 class="fw-bold mb-3">Étape 2 — Zone et créneau de livraison</h4>
+          <div id="step2Error" class="alert alert-danger d-none small"></div>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">Commune d'Abidjan</label>
+              <select id="zoneSelect" class="form-select" required>
+                <option value="">Sélectionner une commune...</option>
+              </select>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label fw-semibold">Date de livraison</label>
+              <input type="date" id="deliveryDate" class="form-control" required>
+            </div>
+            <div class="col-12">
+              <label class="form-label fw-semibold">Adresse précise (quartier, rue, repère)</label>
+              <input type="text" id="deliveryAddress" class="form-control" placeholder="Ex : Cocody Angré 8e tranche, près de la pharmacie..." required>
+            </div>
+            <div class="col-12">
+              <label class="form-label fw-semibold">Plage horaire (délai minimal de 2 heures)</label>
+              <div class="row g-2" id="slotButtons"></div>
+            </div>
+          </div>
+          <div class="d-flex justify-content-between mt-4">
+            <button type="button" class="btn btn-outline-secondary" onclick="goToStep(1)"><i class="bi bi-arrow-left me-1"></i>Retour</button>
+            <button type="button" id="btnToStep3" class="btn btn-avr px-4">Continuer vers le paiement <i class="bi bi-arrow-right ms-1"></i></button>
+          </div>
+        </section>
+
+        <!-- Étape 3 -->
+        <section id="step3Pane" class="avr-card p-4 d-none">
+          <h4 class="fw-bold mb-3">Étape 3 — Mode de paiement</h4>
+          <div id="step3Error" class="alert alert-danger d-none small"></div>
+
+          <div class="list-group mb-3">
+            <label class="list-group-item d-flex gap-3 align-items-start">
+              <input class="form-check-input flex-shrink-0 mt-1" type="radio" name="paymentMode" value="MOBILE_MONEY" checked>
+              <div>
+                <div class="fw-bold">Mobile Money (Wave, Orange Money, MTN, Moov)</div>
+                <small class="text-muted">Validation instantanée simulée. Aucun numéro de téléphone bancaire enregistré.</small>
+              </div>
+            </label>
+            <label class="list-group-item d-flex gap-3 align-items-start">
+              <input class="form-check-input flex-shrink-0 mt-1" type="radio" name="paymentMode" value="CARTE">
+              <div>
+                <div class="fw-bold">Carte bancaire (Visa / Mastercard)</div>
+                <small class="text-muted">Passerelle sécurisée simulée. Numéro de carte jamais stocké.</small>
+              </div>
+            </label>
+            <label class="list-group-item d-flex gap-3 align-items-start">
+              <input class="form-check-input flex-shrink-0 mt-1" type="radio" name="paymentMode" value="A_LA_LIVRAISON">
+              <div>
+                <div class="fw-bold">Paiement à la livraison (Espèces à la remise OTP)</div>
+                <small class="text-muted">Encaissé par le livreur au moment de la validation du code OTP (RG9).</small>
+              </div>
+            </label>
+          </div>
+
+          <div id="operatorBox" class="border rounded-3 p-3 bg-light mb-3">
+            <label class="form-label fw-semibold" id="operatorLabel">Opérateur Mobile Money</label>
+            <select id="operatorSelect" class="form-select mb-2"></select>
+            <input type="text" id="simulatedPayInput" class="form-control form-control-sm" placeholder="Numéro payeur (simulation uniquement — non enregistré)">
+          </div>
+
+          <div class="d-flex justify-content-between mt-4">
+            <button type="button" class="btn btn-outline-secondary" onclick="goToStep(2)"><i class="bi bi-arrow-left me-1"></i>Retour</button>
+            <button type="button" id="btnSubmitOrder" class="btn btn-avr-accent fw-bold px-4">
+              <i class="bi bi-check2-circle me-1"></i> Confirmer et commander
+            </button>
+          </div>
+        </section>
+
+        <!-- Résultat Confirmation -->
+        <section id="orderSuccessPane" class="avr-card p-4 d-none"></section>
+      </div>
+
+      <!-- Récapitulatif latéral -->
+      <div class="col-lg-4">
+        <div class="avr-card p-4 sticky-top" style="top: 80px;">
+          <h5 class="fw-bold mb-3">Récapitulatif</h5>
+          <div class="d-flex justify-content-between mb-2">
+            <span class="text-muted">Sous-total produits</span>
+            <span id="summarySubtotal" class="fw-semibold">0 FCFA</span>
+          </div>
+          <div class="d-flex justify-content-between mb-2">
+            <span class="text-muted">Frais de livraison</span>
+            <span id="summaryDeliveryFee" class="fw-semibold">—</span>
+          </div>
+          <hr>
+          <div class="d-flex justify-content-between align-items-center">
+            <span class="fw-bold fs-5">Total à payer</span>
+            <span id="summaryTotal" class="fw-bold fs-4 text-success">0 FCFA</span>
+          </div>
+          <div class="small text-muted mt-3">
+            <i class="bi bi-shield-lock text-success me-1"></i>
+            Les montants définitifs sont recalculés côté serveur à partir des tarifs en base (RG6).
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Modal Connexion / Inscription partagé -->
+  <div class="modal fade" id="authModal" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title fw-bold">Espace AvivaRide</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <ul class="nav nav-tabs mb-3" role="tablist">
+            <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tabLogin" type="button">Connexion</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tabRegister" type="button">Inscription Client</button></li>
+          </ul>
+          <div class="tab-content">
+            <div class="tab-pane fade show active" id="tabLogin">
+              <div id="loginError" class="alert alert-danger d-none small"></div>
+              <form id="loginForm">
+                <div class="mb-2"><label class="form-label small fw-semibold">E-mail</label><input type="email" id="loginEmail" class="form-control" required></div>
+                <div class="mb-3"><label class="form-label small fw-semibold">Mot de passe</label><input type="password" id="loginPassword" class="form-control" required></div>
+                <button type="submit" class="btn btn-avr w-100">Se connecter</button>
+              </form>
+              <div class="mt-3 pt-2 border-top">
+                <div class="small text-muted mb-1">Compte démo :</div>
+                <button type="button" class="btn btn-outline-secondary btn-sm" data-demo-email="client@avivaride.ci" data-demo-pass="Client1234!">Remplir Client démo</button>
+              </div>
+            </div>
+            <div class="tab-pane fade" id="tabRegister">
+              <div id="registerError" class="alert alert-danger d-none small"></div>
+              <form id="registerForm">
+                <div class="mb-2"><label class="form-label small fw-semibold">Nom complet</label><input type="text" id="regNom" class="form-control" required minlength="3"></div>
+                <div class="row g-2 mb-2">
+                  <div class="col-6"><label class="form-label small fw-semibold">Téléphone</label><input type="tel" id="regTel" class="form-control" required></div>
+                  <div class="col-6"><label class="form-label small fw-semibold">Commune</label><select id="regZone" class="form-select"><option value="">Choisir...</option></select></div>
+                </div>
+                <div class="mb-2"><label class="form-label small fw-semibold">Adresse</label><input type="text" id="regAdresse" class="form-control"></div>
+                <div class="mb-2"><label class="form-label small fw-semibold">E-mail</label><input type="email" id="regEmail" class="form-control" required></div>
+                <div class="mb-3"><label class="form-label small fw-semibold">Mot de passe (8+ car.)</label><input type="password" id="regPassword" class="form-control" required minlength="8"></div>
+                <button type="submit" class="btn btn-avr w-100">Créer mon compte</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/cart.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/commande.js"></script>
+</body>
+</html>

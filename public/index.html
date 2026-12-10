@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Accueil — AvivaRide Abidjan</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="assets/css/styles.css" rel="stylesheet">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark avr-navbar sticky-top">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+        <i class="bi bi-egg-fried text-warning"></i>
+        <span>AvivaRide</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link active" href="index.html">Accueil</a></li>
+          <li class="nav-item"><a class="nav-link" href="catalogue.html">Catalogue</a></li>
+          <li class="nav-item"><a class="nav-link" href="commande.html">Commander</a></li>
+          <li class="nav-item"><a class="nav-link" href="apropos.html">À propos</a></li>
+          <li class="nav-item d-none" id="navSuiviLink"><a class="nav-link" href="suivi.html">Suivi commandes</a></li>
+          <li class="nav-item d-none" id="navAdminLink"><a class="nav-link" href="admin.html">Espace Éleveur</a></li>
+          <li class="nav-item d-none" id="navLivreurLink"><a class="nav-link" href="livreur.html">Espace Livreur</a></li>
+        </ul>
+        <div class="d-flex align-items-center gap-2">
+          <button class="btn btn-warning btn-sm position-relative fw-semibold" type="button" data-bs-toggle="offcanvas" data-bs-target="#cartOffcanvas">
+            <i class="bi bi-basket2 me-1"></i> Panier
+            <span id="cartBadgeCount" class="position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger d-none">0</span>
+          </button>
+          <div id="navAuthArea"></div>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container my-4">
+    <!-- Hero Accueil -->
+    <section class="avr-hero mb-4 py-5">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-8">
+          <span class="avr-hero-badge mb-3"><i class="bi bi-shield-check me-1"></i> Circuit court Abidjan • Traçabilité FIFO & Remise OTP</span>
+          <h1 class="display-6 fw-bold mb-3">Volailles et œufs frais directement de nos fermes à votre table</h1>
+          <p class="lead text-white-50 mb-4">
+            Commandez auprès des fermes avicoles d'Abidjan : préparation sur mesure (vivant, plumé et vidé, découpé),
+            dates de production et DLC visibles, livraison planifiée par commune et remise sécurisée par code OTP.
+          </p>
+          <div class="d-flex flex-wrap gap-2">
+            <a href="catalogue.html" class="btn btn-warning fw-semibold px-4 py-2">
+              <i class="bi bi-grid me-1"></i> Découvrir le catalogue
+            </a>
+            <a href="commande.html" class="btn btn-outline-light fw-semibold px-4 py-2">
+              <i class="bi bi-bag-check me-1"></i> Passer commande
+            </a>
+          </div>
+        </div>
+        <div class="col-lg-4 d-none d-lg-block text-center">
+          <div class="bg-white bg-opacity-10 rounded-4 p-4">
+            <i class="bi bi-egg-fried text-warning" style="font-size: 4.5rem;"></i>
+            <div class="fw-bold mt-2">Qualité fermière garantie</div>
+            <div class="small text-white-50">Particuliers, restaurants, maquis & hôtels</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Atouts clés -->
+    <section class="row g-3 mb-4">
+      <div class="col-md-4">
+        <div class="avr-card p-4 h-100">
+          <div class="fs-2 text-success mb-2"><i class="bi bi-clock-history"></i></div>
+          <h5 class="fw-bold">Fraîcheur & FIFO garantis</h5>
+          <p class="small text-muted mb-0">
+            Chaque lot affiche sa date de ponte ou d'abattage et sa DLC. Les sorties se font en FIFO et aucun lot à moins d'un jour de DLC n'est vendu.
+          </p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="avr-card p-4 h-100">
+          <div class="fs-2 text-success mb-2"><i class="bi bi-sliders"></i></div>
+          <h5 class="fw-bold">Préparation à la carte</h5>
+          <p class="small text-muted mb-0">
+            Choisissez par article : vivant, plumé et vidé ou découpé, puis sélectionnez votre commune d'Abidjan et votre créneau horaire.
+          </p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="avr-card p-4 h-100">
+          <div class="fs-2 text-success mb-2"><i class="bi bi-shield-lock"></i></div>
+          <h5 class="fw-bold">Paiement & remise OTP</h5>
+          <p class="small text-muted mb-0">
+            Réglez par Mobile Money (Wave, Orange, MTN, Moov), carte bancaire ou à la livraison, avec clôture sécurisée par code OTP à 6 chiffres.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Catégories disponibles -->
+    <section class="mb-4">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h4 class="fw-bold mb-0">Nos catégories de produits</h4>
+        <a href="catalogue.html" class="btn btn-outline-success btn-sm">Tout voir <i class="bi bi-arrow-right ms-1"></i></a>
+      </div>
+      <div id="homeCategoriesGrid" class="row g-3"></div>
+    </section>
+
+    <!-- Zones de livraison -->
+    <section class="avr-card p-4">
+      <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+        <div>
+          <h5 class="fw-bold mb-0"><i class="bi bi-geo-alt text-success me-1"></i>Communes desservies à Abidjan</h5>
+          <small class="text-muted">Créneaux disponibles : 08h-10h, 10h-12h, 14h-16h, 16h-18h (délai min. 2 h)</small>
+        </div>
+        <a href="apropos.html" class="btn btn-link btn-sm text-decoration-none">En savoir plus sur le projet →</a>
+      </div>
+      <div id="homeZonesList" class="d-flex flex-wrap gap-2"></div>
+    </section>
+  </main>
+
+  <footer class="bg-white border-top py-3 mt-5">
+    <div class="container d-flex flex-wrap justify-content-between align-items-center small text-muted">
+      <span>© 2026 AvivaRide Abidjan — Distribution directe fermes avicoles</span>
+      <span>Paiement sécurisé Wave • Orange Money • MTN • Moov • Carte • Espèces OTP</span>
+    </div>
+  </footer>
+
+  <!-- Panier latéral -->
+  <div class="offcanvas offcanvas-end" tabindex="-1" id="cartOffcanvas">
+    <div class="offcanvas-header border-bottom">
+      <h5 class="offcanvas-title fw-bold"><i class="bi bi-basket2 me-2 text-success"></i>Mon panier</h5>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas"></button>
+    </div>
+    <div class="offcanvas-body d-flex flex-column">
+      <div id="offcanvasCartBody" class="flex-grow-1 overflow-auto"></div>
+      <div class="border-top pt-3 mt-3">
+        <div class="d-flex justify-content-between align-items-center mb-3">
+          <span class="fw-semibold">Sous-total estimé :</span>
+          <span id="offcanvasCartSubtotal" class="fs-5 fw-bold text-success">0 FCFA</span>
+        </div>
+        <a id="offcanvasCheckoutBtn" href="commande.html" class="btn btn-avr w-100 fw-semibold">
+          Finaliser la commande <i class="bi bi-arrow-right ms-1"></i>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Connexion / Inscription -->
+  <div class="modal fade" id="authModal" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title fw-bold">Espace AvivaRide</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <ul class="nav nav-tabs mb-3" role="tablist">
+            <li class="nav-item"><button class="nav-link active" data-bs-toggle="tab" data-bs-target="#tabLogin" type="button">Connexion</button></li>
+            <li class="nav-item"><button class="nav-link" data-bs-toggle="tab" data-bs-target="#tabRegister" type="button">Inscription Client</button></li>
+          </ul>
+          <div class="tab-content">
+            <div class="tab-pane fade show active" id="tabLogin">
+              <div id="loginError" class="alert alert-danger d-none small"></div>
+              <form id="loginForm">
+                <div class="mb-2"><label class="form-label small fw-semibold">Adresse e-mail</label><input type="email" id="loginEmail" class="form-control" required></div>
+                <div class="mb-3"><label class="form-label small fw-semibold">Mot de passe</label><input type="password" id="loginPassword" class="form-control" required></div>
+                <button type="submit" class="btn btn-avr w-100">Se connecter</button>
+              </form>
+              <div class="mt-3 pt-2 border-top">
+                <div class="small text-muted mb-1">Comptes de démonstration :</div>
+                <div class="d-flex flex-wrap gap-1">
+                  <button type="button" class="btn btn-outline-secondary btn-sm" data-demo-email="client@avivaride.ci" data-demo-pass="Client1234!">Client</button>
+                  <button type="button" class="btn btn-outline-success btn-sm" data-demo-email="admin@avivaride.ci" data-demo-pass="Admin1234!">Éleveur / Admin</button>
+                  <button type="button" class="btn btn-outline-warning btn-sm text-dark" data-demo-email="livreur1@avivaride.ci" data-demo-pass="Livreur1234!">Livreur</button>
+                </div>
+              </div>
+            </div>
+            <div class="tab-pane fade" id="tabRegister">
+              <div id="registerError" class="alert alert-danger d-none small"></div>
+              <form id="registerForm">
+                <div class="mb-2"><label class="form-label small fw-semibold">Nom complet</label><input type="text" id="regNom" class="form-control" required minlength="3"></div>
+                <div class="row g-2 mb-2">
+                  <div class="col-6"><label class="form-label small fw-semibold">Téléphone</label><input type="tel" id="regTel" class="form-control" required></div>
+                  <div class="col-6"><label class="form-label small fw-semibold">Commune</label><select id="regZone" class="form-select"><option value="">Choisir...</option></select></div>
+                </div>
+                <div class="mb-2"><label class="form-label small fw-semibold">Adresse</label><input type="text" id="regAdresse" class="form-control"></div>
+                <div class="mb-2"><label class="form-label small fw-semibold">E-mail</label><input type="email" id="regEmail" class="form-control" required></div>
+                <div class="mb-3"><label class="form-label small fw-semibold">Mot de passe (8+ car.)</label><input type="password" id="regPassword" class="form-control" required minlength="8"></div>
+                <button type="submit" class="btn btn-avr w-100">Créer mon compte client</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/cart.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/accueil.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+Options -Indexes
+RewriteEngine On
+
+# Rediriger /api/* vers api/index.php sous Apache (XAMPP/WAMP)
+RewriteCond %{REQUEST_URI} /api(/.*)?$ [NC]
+RewriteRule ^api(/.*)?$ api/index.php [QSA,L]
+
+# Transmettre l'en-tête Authorization à PHP
+RewriteCond %{HTTP:Authorization} .
+RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]

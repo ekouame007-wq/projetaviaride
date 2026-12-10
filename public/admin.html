@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Espace Éleveur / Admin — AvivaRide</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="assets/css/styles.css" rel="stylesheet">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark avr-navbar sticky-top">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+        <i class="bi bi-egg-fried text-warning"></i><span>AvivaRide</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Accueil</a></li>
+          <li class="nav-item"><a class="nav-link" href="catalogue.html">Catalogue</a></li>
+          <li class="nav-item"><a class="nav-link" href="commande.html">Commander</a></li>
+          <li class="nav-item"><a class="nav-link" href="apropos.html">À propos</a></li>
+          <li class="nav-item" id="navAdminLink"><a class="nav-link active" href="admin.html">Espace Éleveur</a></li>
+          <li class="nav-item d-none" id="navLivreurLink"><a class="nav-link" href="livreur.html">Espace Livreur</a></li>
+        </ul>
+        <div id="navAuthArea"></div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container my-4">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+      <div>
+        <h2 class="fw-bold mb-0"><i class="bi bi-speedometer2 text-success me-2"></i>Espace Éleveur / Administrateur</h2>
+        <small class="text-muted">Gestion FIFO des lots, alertes DLC, préparation des commandes et catalogue</small>
+      </div>
+      <button class="btn btn-outline-success btn-sm" id="btnRefreshAdmin"><i class="bi bi-arrow-clockwise me-1"></i>Actualiser</button>
+    </div>
+
+    <div id="adminGuard" class="alert alert-warning d-none">
+      Accès réservé aux comptes <strong>ADMIN</strong>.
+      <button class="btn btn-sm btn-avr ms-2" data-bs-toggle="modal" data-bs-target="#authModal">Connexion Admin</button>
+    </div>
+
+    <div id="adminWorkspace">
+      <ul class="nav nav-pills mb-4 gap-2" id="adminTabs" role="tablist">
+        <li class="nav-item"><button class="nav-link active" data-bs-toggle="pill" data-bs-target="#paneDashboard" type="button"><i class="bi bi-bar-chart me-1"></i>Tableau de bord</button></li>
+        <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#paneCommandes" type="button"><i class="bi bi-receipt me-1"></i>Commandes & Affectation</button></li>
+        <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#paneLots" type="button"><i class="bi bi-boxes me-1"></i>Stocks par lots</button></li>
+        <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#paneAlertes" type="button"><i class="bi bi-exclamation-triangle me-1"></i>Alertes fraîcheur <span id="badgeAlertesCount" class="badge bg-danger ms-1 d-none">0</span></button></li>
+        <li class="nav-item"><button class="nav-link" data-bs-toggle="pill" data-bs-target="#paneCatalogue" type="button"><i class="bi bi-grid me-1"></i>Catalogue</button></li>
+      </ul>
+
+      <div class="tab-content">
+        <!-- Tableau de bord -->
+        <div class="tab-pane fade show active" id="paneDashboard">
+          <div class="row g-3 mb-4" id="kpiCards"></div>
+          <div class="row g-4">
+            <div class="col-lg-7">
+              <div class="avr-card p-4 h-100">
+                <h5 class="fw-bold mb-3">Ventes sur les 7 derniers jours</h5>
+                <div id="sales7dContainer"></div>
+              </div>
+            </div>
+            <div class="col-lg-5">
+              <div class="avr-card p-4 mb-4">
+                <h5 class="fw-bold mb-3">Produits les plus vendus</h5>
+                <div id="topProductsContainer"></div>
+              </div>
+              <div class="avr-card p-4">
+                <h5 class="fw-bold mb-3">Commandes par statut</h5>
+                <div id="statusCountsContainer" class="d-flex flex-wrap gap-2"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Commandes -->
+        <div class="tab-pane fade" id="paneCommandes">
+          <div class="avr-card p-3 mb-3">
+            <div class="row g-2">
+              <div class="col-md-4">
+                <select id="adminOrderStatusFilter" class="form-select">
+                  <option value="">Tous les statuts</option>
+                  <option value="EN_ATTENTE">En attente de paiement</option>
+                  <option value="CONFIRMEE">Confirmée</option>
+                  <option value="EN_PREPARATION">En préparation</option>
+                  <option value="PRETE">Prête</option>
+                  <option value="EN_ROUTE">En route</option>
+                  <option value="LIVREE">Livrée</option>
+                  <option value="ANNULEE">Annulée</option>
+                </select>
+              </div>
+              <div class="col-md-5">
+                <input type="search" id="adminOrderSearch" class="form-control" placeholder="Référence, client ou commune...">
+              </div>
+              <div class="col-md-3">
+                <button class="btn btn-avr w-100" id="btnFilterAdminOrders">Filtrer</button>
+              </div>
+            </div>
+          </div>
+          <div class="avr-card p-3">
+            <div class="table-responsive">
+              <table class="table table-hover align-middle mb-0">
+                <thead class="table-light">
+                  <tr><th>Référence</th><th>Client & Commune</th><th>Créneau</th><th>Montant</th><th>Statut</th><th>Livreur</th><th class="text-end">Actions</th></tr>
+                </thead>
+                <tbody id="adminOrdersTable"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stocks par lots -->
+        <div class="tab-pane fade" id="paneLots">
+          <div class="row g-4">
+            <div class="col-lg-4">
+              <div class="avr-card p-4">
+                <h5 class="fw-bold mb-3">Enregistrer un nouveau lot</h5>
+                <div id="lotFormErr" class="alert alert-danger d-none small"></div>
+                <form id="createLotForm">
+                  <div class="mb-2">
+                    <label class="form-label small fw-semibold">Produit</label>
+                    <select id="lotProductSelect" class="form-select" required></select>
+                  </div>
+                  <div class="mb-2">
+                    <label class="form-label small fw-semibold">Numéro de lot</label>
+                    <input type="text" id="lotNumero" class="form-control" placeholder="Ex: LOT-PC-261210" required>
+                  </div>
+                  <div class="mb-2">
+                    <label class="form-label small fw-semibold">Quantité initiale</label>
+                    <input type="number" id="lotQuantite" class="form-control" min="1" required>
+                  </div>
+                  <div class="mb-2">
+                    <label class="form-label small fw-semibold">Date de production (ponte/abattage)</label>
+                    <input type="date" id="lotDateProd" class="form-control" required>
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label small fw-semibold">Date limite de conservation (DLC)</label>
+                    <input type="date" id="lotDateDlc" class="form-control" required>
+                  </div>
+                  <button type="submit" class="btn btn-avr w-100 fw-semibold">Enregistrer le lot</button>
+                </form>
+              </div>
+            </div>
+            <div class="col-lg-8">
+              <div class="avr-card p-3">
+                <h5 class="fw-bold mb-3">Inventaire des lots (tri FIFO par DLC)</h5>
+                <div class="table-responsive">
+                  <table class="table table-sm align-middle mb-0">
+                    <thead class="table-light"><tr><th>Lot</th><th>Produit</th><th>Prod.</th><th>DLC</th><th>Reste / Init.</th><th>État</th></tr></thead>
+                    <tbody id="adminLotsTable"></tbody>
+                  </table>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Alertes fraîcheur -->
+        <div class="tab-pane fade" id="paneAlertes">
+          <div class="avr-card p-3 mb-3 d-flex align-items-center gap-3 flex-wrap">
+            <label class="fw-semibold mb-0">Seuil d'alerte DLC (jours restants ≤) :</label>
+            <input type="number" id="alertThresholdInput" class="form-control" style="width: 90px;" value="2" min="0" max="30">
+            <button class="btn btn-avr btn-sm" id="btnApplyAlertThreshold">Appliquer</button>
+          </div>
+          <div class="row g-4">
+            <div class="col-lg-6">
+              <div class="avr-card p-4 border-warning">
+                <h5 class="fw-bold text-warning-emphasis mb-3"><i class="bi bi-clock-history me-1"></i>Lots proches de la DLC</h5>
+                <div id="alertsNearTable"></div>
+              </div>
+            </div>
+            <div class="col-lg-6">
+              <div class="avr-card p-4 border-danger">
+                <h5 class="fw-bold text-danger mb-3"><i class="bi bi-x-octagon me-1"></i>Lots périmés encore en stock (bloqués RG5)</h5>
+                <div id="alertsExpiredTable"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Catalogue -->
+        <div class="tab-pane fade" id="paneCatalogue">
+          <div class="d-flex justify-content-between align-items-center mb-3">
+            <h5 class="fw-bold mb-0">Produits du catalogue</h5>
+            <button class="btn btn-avr btn-sm" id="btnNewProduct"><i class="bi bi-plus-lg me-1"></i>Nouveau produit</button>
+          </div>
+          <div class="avr-card p-3">
+            <div class="table-responsive">
+              <table class="table table-hover align-middle mb-0">
+                <thead class="table-light"><tr><th>Désignation</th><th>Catégorie</th><th>Unité / Calibre</th><th>Prix</th><th>Stock vendable</th><th>Statut</th><th class="text-end">Action</th></tr></thead>
+                <tbody id="adminProductsTable"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Modal Bon de préparation imprimable -->
+  <div class="modal fade" id="printPrepSlipModal" tabindex="-1">
+    <div class="modal-dialog modal-lg">
+      <div class="modal-content">
+        <div class="modal-header no-print">
+          <h5 class="modal-title fw-bold">Bon de préparation FIFO</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body" id="prepSlipBody"></div>
+        <div class="modal-footer no-print">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Fermer</button>
+          <button type="button" class="btn btn-avr" onclick="window.print()"><i class="bi bi-printer me-1"></i>Imprimer</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Affecter Livreur -->
+  <div class="modal fade" id="assignDriverModal" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header"><h5 class="modal-title fw-bold">Affecter un livreur</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+        <div class="modal-body">
+          <div id="assignDriverInfo" class="small text-muted mb-2"></div>
+          <select id="assignDriverSelect" class="form-select mb-3"></select>
+          <button id="btnConfirmAssignDriver" class="btn btn-avr w-100">Valider l'affectation</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Produit CRUD -->
+  <div class="modal fade" id="productCrudModal" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header"><h5 class="modal-title fw-bold" id="productCrudTitle">Produit</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+        <div class="modal-body">
+          <div id="productCrudErr" class="alert alert-danger d-none small"></div>
+          <form id="productCrudForm">
+            <input type="hidden" id="prodId">
+            <div class="mb-2"><label class="form-label small fw-semibold">Désignation</label><input type="text" id="prodDesignation" class="form-control" required></div>
+            <div class="mb-2"><label class="form-label small fw-semibold">Catégorie</label><select id="prodCategorie" class="form-select" required></select></div>
+            <div class="row g-2 mb-2">
+              <div class="col-6"><label class="form-label small fw-semibold">Unité de vente</label><input type="text" id="prodUnite" class="form-control" required></div>
+              <div class="col-6"><label class="form-label small fw-semibold">Calibre</label><input type="text" id="prodCalibre" class="form-control"></div>
+            </div>
+            <div class="mb-2"><label class="form-label small fw-semibold">Prix unitaire (FCFA)</label><input type="number" id="prodPrix" class="form-control" min="1" required></div>
+            <div class="mb-2"><label class="form-label small fw-semibold">Description</label><textarea id="prodDescription" class="form-control" rows="2"></textarea></div>
+            <div class="mb-2">
+              <label class="form-label small fw-semibold d-block">Options de préparation</label>
+              <div class="form-check form-check-inline"><input class="form-check-input prod-prep" type="checkbox" value="vivant" id="prepVivant"><label class="form-check-label small" for="prepVivant">Vivant</label></div>
+              <div class="form-check form-check-inline"><input class="form-check-input prod-prep" type="checkbox" value="plume_vide" id="prepPlume"><label class="form-check-label small" for="prepPlume">Plumé & vidé</label></div>
+              <div class="form-check form-check-inline"><input class="form-check-input prod-prep" type="checkbox" value="decoupe" id="prepDecoupe"><label class="form-check-label small" for="prepDecoupe">Découpé</label></div>
+              <div class="form-check form-check-inline"><input class="form-check-input prod-prep" type="checkbox" value="standard" id="prepStd"><label class="form-check-label small" for="prepStd">Standard (œufs)</label></div>
+            </div>
+            <div class="form-check form-switch mb-3">
+              <input class="form-check-input" type="checkbox" id="prodActif" checked>
+              <label class="form-check-label" for="prodActif">Produit actif dans le catalogue</label>
+            </div>
+            <button type="submit" class="btn btn-avr w-100 fw-semibold">Enregistrer</button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Connexion -->
+  <div class="modal fade" id="authModal" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header"><h5 class="modal-title fw-bold">Connexion Administrateur</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+        <div class="modal-body">
+          <div id="loginError" class="alert alert-danger d-none small"></div>
+          <form id="loginForm">
+            <div class="mb-2"><label class="form-label small fw-semibold">E-mail</label><input type="email" id="loginEmail" class="form-control" required></div>
+            <div class="mb-3"><label class="form-label small fw-semibold">Mot de passe</label><input type="password" id="loginPassword" class="form-control" required></div>
+            <button type="submit" class="btn btn-avr w-100">Se connecter</button>
+          </form>
+          <div class="mt-3 pt-2 border-top">
+            <button type="button" class="btn btn-outline-success btn-sm" data-demo-email="admin@avivaride.ci" data-demo-pass="Admin1234!">Remplir Éleveur / Admin démo</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/admin.js"></script>
+</body>
+</html>

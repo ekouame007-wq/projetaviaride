@@ -1,0 +1,10 @@
+.env
+.env.*
+!.env.example
+
+*.log
+/storage/logs/
+/storage/cache/
+/storage/uploads/
+
+/Cahier de charge_final_ du projet AvivaRide.pdf

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Espace Livreur — AvivaRide</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="assets/css/styles.css" rel="stylesheet">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark avr-navbar sticky-top">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+        <i class="bi bi-egg-fried text-warning"></i><span>AvivaRide</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Accueil</a></li>
+          <li class="nav-item"><a class="nav-link" href="catalogue.html">Catalogue</a></li>
+          <li class="nav-item"><a class="nav-link" href="commande.html">Commander</a></li>
+          <li class="nav-item"><a class="nav-link" href="apropos.html">À propos</a></li>
+          <li class="nav-item" id="navLivreurLink"><a class="nav-link active" href="livreur.html">Espace Livreur</a></li>
+          <li class="nav-item d-none" id="navAdminLink"><a class="nav-link" href="admin.html">Espace Éleveur</a></li>
+        </ul>
+        <div id="navAuthArea"></div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container my-4">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+      <div>
+        <h2 class="fw-bold mb-0"><i class="bi bi-bicycle text-success me-2"></i>Logistique — Mes courses affectées</h2>
+        <small class="text-muted">Triées par commune et créneau horaire • Remise sécurisée par OTP (blocage après 5 essais)</small>
+      </div>
+      <button class="btn btn-outline-success btn-sm" id="btnRefreshCourses"><i class="bi bi-arrow-clockwise me-1"></i>Actualiser</button>
+    </div>
+
+    <div id="livreurGuard" class="alert alert-warning d-none">
+      Accès réservé aux comptes <strong>LIVREUR</strong>.
+      <button class="btn btn-sm btn-avr ms-2" data-bs-toggle="modal" data-bs-target="#authModal">Connexion Livreur</button>
+    </div>
+
+    <div id="coursesList" class="row g-3"></div>
+  </main>
+
+  <!-- Modal Remise Sécurisée OTP -->
+  <div class="modal fade" id="otpModal" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title fw-bold"><i class="bi bi-shield-lock text-success me-2"></i>Remise sécurisée par OTP</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <p class="small text-muted mb-2" id="otpModalOrderInfo"></p>
+          <div id="otpErrorBox" class="alert alert-danger d-none small"></div>
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Code OTP à 6 chiffres communiqué par le client</label>
+            <input type="text" id="otpCodeInput" class="form-control form-control-lg text-center fw-bold" maxlength="6" pattern="\d{6}" placeholder="000000" inputmode="numeric">
+          </div>
+          <div class="mb-3">
+            <div class="d-flex justify-content-between align-items-center mb-1">
+              <span class="small fw-semibold">Position GPS (optionnel)</span>
+              <button type="button" class="btn btn-outline-secondary btn-sm" id="btnCaptureGps">
+                <i class="bi bi-geo-alt me-1"></i>Capturer GPS
+              </button>
+            </div>
+            <div id="gpsCoordsLabel" class="small text-muted">Position non capturée</div>
+          </div>
+          <button type="button" id="btnConfirmOtp" class="btn btn-avr w-100 fw-bold">
+            Valider la remise et clôturer la course
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Connexion -->
+  <div class="modal fade" id="authModal" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header"><h5 class="modal-title fw-bold">Connexion Livreur</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+        <div class="modal-body">
+          <div id="loginError" class="alert alert-danger d-none small"></div>
+          <form id="loginForm">
+            <div class="mb-2"><label class="form-label small fw-semibold">E-mail</label><input type="email" id="loginEmail" class="form-control" required></div>
+            <div class="mb-3"><label class="form-label small fw-semibold">Mot de passe</label><input type="password" id="loginPassword" class="form-control" required></div>
+            <button type="submit" class="btn btn-avr w-100">Se connecter</button>
+          </form>
+          <div class="mt-3 pt-2 border-top d-flex gap-2">
+            <button type="button" class="btn btn-outline-warning btn-sm text-dark" data-demo-email="livreur1@avivaride.ci" data-demo-pass="Livreur1234!">Livreur 1 (Kouassi Yao)</button>
+            <button type="button" class="btn btn-outline-warning btn-sm text-dark" data-demo-email="livreur2@avivaride.ci" data-demo-pass="Livreur1234!">Livreur 2 (Koné Bakary)</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/livreur.js"></script>
+</body>
+</html>

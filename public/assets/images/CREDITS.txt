@@ -1,0 +1,24 @@
+Photos locales du catalogue AvivaRide
+
+- poulet-chair.jpg — Broiler Chicken at a farm, photographié au Nigeria.
+  Auteur : Umar2z. Licence : CC BY-SA 4.0.
+  Source : https://commons.wikimedia.org/wiki/File:Broiler_Chicken_at_a_farm.jpg
+- pintade.jpg — Guinea Fowl or Hanga, photographiée au Zimbabwe.
+  Auteur : Shark2025. Licence : CC BY-SA 4.0.
+  Source : https://commons.wikimedia.org/wiki/File:Guinea_Fowl_or_Hanga.jpg
+- pondeuse.jpg — Broiler and off layer chickens, photographiées au Zimbabwe.
+  Auteur : Mathobelah. Licence : CC BY-SA 4.0.
+  Source : https://commons.wikimedia.org/wiki/File:Broiler_and_off_layer_chickens.jpg
+- dinde.jpg — Turkey 4, photographiée au Ghana.
+  Auteur : Achiri Bitamsimli. Licence : CC BY-SA 4.0.
+  Source : https://commons.wikimedia.org/wiki/File:Turkey_4.jpg
+- oeufs-plateau.jpg — A Tray Of Eggs.
+  Auteur : safaritravelplus. Licence : CC0 1.0.
+  Source : https://commons.wikimedia.org/wiki/File:A_Tray_Of_Eggs.jpg
+- oeufs-carton.jpg — A box of Wubei Chicken Eggs from Evergreen.
+  Auteur : Peachyeung316. Licence : CC BY-SA 4.0.
+  Source : https://commons.wikimedia.org/wiki/File:A_box_of_Wubei_Chicken_Eggs_from_Evergreen.jpg
+
+Les miniatures ont été redimensionnées par Wikimedia Commons; seule la photo de
+dinde est l’originale. Les cartes peuvent recadrer les photos via object-fit: cover.
+Licences CC BY-SA 4.0 : https://creativecommons.org/licenses/by-sa/4.0/

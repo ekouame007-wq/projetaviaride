@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Suivi de mes commandes — AvivaRide</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <link href="assets/css/styles.css" rel="stylesheet">
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-dark avr-navbar sticky-top">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+        <i class="bi bi-egg-fried text-warning"></i><span>AvivaRide</span>
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav me-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Accueil</a></li>
+          <li class="nav-item"><a class="nav-link" href="catalogue.html">Catalogue</a></li>
+          <li class="nav-item"><a class="nav-link" href="commande.html">Commander</a></li>
+          <li class="nav-item"><a class="nav-link" href="apropos.html">À propos</a></li>
+          <li class="nav-item" id="navSuiviLink"><a class="nav-link active" href="suivi.html">Suivi commandes</a></li>
+          <li class="nav-item d-none" id="navAdminLink"><a class="nav-link" href="admin.html">Espace Éleveur</a></li>
+          <li class="nav-item d-none" id="navLivreurLink"><a class="nav-link" href="livreur.html">Espace Livreur</a></li>
+        </ul>
+        <div id="navAuthArea"></div>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container my-4">
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-3">
+      <div>
+        <h2 class="fw-bold mb-0"><i class="bi bi-truck text-success me-2"></i>Suivi de mes commandes</h2>
+        <small class="text-muted">Actualisation automatique en temps réel toutes les 15 secondes</small>
+      </div>
+      <button class="btn btn-outline-success btn-sm" id="btnRefreshOrders"><i class="bi bi-arrow-clockwise me-1"></i>Actualiser</button>
+    </div>
+
+    <div id="suiviGuard" class="alert alert-warning d-none">
+      Veuillez vous connecter avec un compte <strong>CLIENT</strong> pour consulter vos commandes.
+      <button class="btn btn-sm btn-avr ms-2" data-bs-toggle="modal" data-bs-target="#authModal">Se connecter</button>
+    </div>
+
+    <div class="row g-4" id="suiviContent">
+      <div class="col-lg-5">
+        <div class="avr-card p-3">
+          <h5 class="fw-bold mb-3">Mes commandes</h5>
+          <div id="ordersList" class="list-group list-group-flush"></div>
+        </div>
+      </div>
+      <div class="col-lg-7">
+        <div id="orderDetailPanel" class="avr-card p-4">
+          <div class="text-center text-muted py-5">
+            <i class="bi bi-receipt fs-1 d-block mb-2"></i>
+            Sélectionnez une commande pour voir sa traçabilité et son historique.
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Modal Paiement différé -->
+  <div class="modal fade" id="payModal" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title fw-bold">Régler la commande</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          <div id="payModalErr" class="alert alert-danger d-none small"></div>
+          <label class="form-label fw-semibold">Choisir l'opérateur</label>
+          <select id="payModalOperator" class="form-select mb-3"></select>
+          <button id="btnConfirmPayModal" class="btn btn-avr w-100 fw-semibold">Valider le paiement</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal Connexion / Inscription partagé -->
+  <div class="modal fade" id="authModal" tabindex="-1">
+    <div class="modal-dialog">
+      <div class="modal-content">
+        <div class="modal-header"><h5 class="modal-title fw-bold">Connexion AvivaRide</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+        <div class="modal-body">
+          <div id="loginError" class="alert alert-danger d-none small"></div>
+          <form id="loginForm">
+            <div class="mb-2"><label class="form-label small fw-semibold">E-mail</label><input type="email" id="loginEmail" class="form-control" required></div>
+            <div class="mb-3"><label class="form-label small fw-semibold">Mot de passe</label><input type="password" id="loginPassword" class="form-control" required></div>
+            <button type="submit" class="btn btn-avr w-100">Se connecter</button>
+          </form>
+          <div class="mt-3 pt-2 border-top">
+            <button type="button" class="btn btn-outline-secondary btn-sm" data-demo-email="client@avivaride.ci" data-demo-pass="Client1234!">Client démo</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/auth.js"></script>
+  <script src="assets/js/suivi.js"></script>
+</body>
+</html>
